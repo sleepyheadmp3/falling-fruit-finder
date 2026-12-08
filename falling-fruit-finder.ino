@@ -5,8 +5,8 @@
 #include <TinyGPS++.h>
 #include <ESP32Servo.h>
 
-const char* ssid = "";
-const char* password = "";
+const char* ssid = "Fios-4C982";
+const char* password = "jet988bit4732gears";
 
 #define BUTTON_LEFT 0
 #define BUTTON_RIGHT 35
@@ -96,8 +96,6 @@ void setup() {
       if (http.GET() == 200) {
         String response = http.getString();
         responseJSON = JSON.parse(response);
-        Serial.println("API response:");
-        Serial.println(response);
 
         if (JSON.typeof(responseJSON) == "undefined") {
           Serial.println("Parsing input failed!");
@@ -191,7 +189,7 @@ void fetchEntry(int index) {
 
   tft.setTextColor(TFT_ORANGE);
   tft.setTextSize(2);
-  tft.println(String(distance) + "m " + cardinals[direction] + "^_^");
+  tft.println(String(distance) + "m " + cardinals[direction] + " ^_^");
 
   // move servo motor according to direction
   servo.write(angles[direction]);
