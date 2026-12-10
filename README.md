@@ -1,16 +1,14 @@
-# falling fruit finder
+# Falling Fruit finder
 
 ### Module 4: Tangible Notification System
-This is a physical interface for Falling Fruit, a collaborative map platform displaying locations of edible plants and free food around in public spaces. The ESP32 fetches location and distance data from the [Fallen Fruit API](https://petstore.swagger.io/?url=https://fallingfruit.org/api/0.3/openapi.yml#/) and displays the closest edible plants to the user relative to the location of the board itself. A servo motor then turns a 3D printed arrow to point to the corresponding cardinal direction that the plant is in.
+This is a physical interface for [Falling Fruit](https://fallingfruit.org), a collaborative map platform displaying locations of edible plants and free food in publicly accessible spaces. The ESP32 fetches location and distance data from the [Falling Fruit API](https://petstore.swagger.io/?url=https://fallingfruit.org/api/0.3/openapi.yml#/) and displays information about the nearest entries to the user, relative to the location of the board itself. A SG90 servo motor then turns the servo horn to point to the corresponding cardinal direction that the plant is in.
 
+https://github.com/user-attachments/assets/8c99414c-5af2-40a1-bf6e-dfb3cdf71729
 
-https://github.com/user-attachments/assets/7a2e6d52-85f3-496c-a2aa-873e249d582c
 
 ### Controls:
 - Left / lower button (GPIO0): shows next entry (ordered in increasing physical distance from the user)
 - Right / upper button (GPIO35): shows previous entry
-
-The servo horn was custom modeled, based off of the servo horn from Lab 4. The 3D model for the enclosure was pre-provided, but I painted it!
 
 
 Requirements
@@ -20,6 +18,7 @@ Requirements
   - TFT_eSPI library by Bodmer
   - [ESP 32 library](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html)
 - TTGO T-Display driver [(CHXXX)](https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html)
+- Onshape (or other CAD software)
 
 **Hardware:**
 - LILYGO ESP32 TTGO T-Display, with headers soldered
@@ -27,16 +26,24 @@ Requirements
 - Assorted wires
 
 
+Modeling
+---
+The servo horn was custom modeled, based off of the servo horn from Lab 4. I altered the design in Onshape to make the arrow longer and more stylized, similar to the directional arrows beneath weather vanes (primarily for aesthetic appeal). The 3D model for the enclosure was pre-provided. For the decoration, I used acrylic paint and drew inspiration from the many gingko tree entries near my own location.
+
+<img width="407" height="305" alt="servo_horn_stl" src="https://github.com/user-attachments/assets/e184f3b9-8e3c-4940-8d61-c72dc4e34e17" />
+<img width="358" height="345" alt="stand_stl" src="https://github.com/user-attachments/assets/52b0c317-39dd-4646-95c5-5c4e0e0b85fa" />
+<img width="806" height="604" alt="stand_front" src="https://github.com/user-attachments/assets/ac1c6efd-5a71-4f07-923a-6237e26f4b67" />
+
+
 Wiring
 ---
-The servo motor is wired directly to the ESP32 headers as follows, though out of order:
+The servo motor is wired directly to the ESP32 headers as follows -- notice that they do not follow the exact order of the wires preattached to the microservo.
 
 - `GND` (brown) to `G`
 - `5V` (red) to `5V`
 - `Signal (PWM)` (orange) to Pin `27`
 
-<img width="447" height="713" alt="fritzing_diagram" src="https://github.com/user-attachments/assets/d5273993-82d4-4348-b2cd-a0fd452b094d" />
-<img width="498" height="553" alt="breadboard" src="https://github.com/user-attachments/assets/95f49447-1c12-4626-9cbe-057ea198a68c" />
+<img width="806" height="604" alt="wiring" src="https://github.com/user-attachments/assets/70592653-1547-4e7d-9f83-38228ca448d6" />
 
 
 Setup
@@ -45,18 +52,18 @@ Setup
 2) Attach servo horn to the top of the servo motor
 3) Assemble both servo motor and ESP32 board inside of the printed enclosure
 4) ``git clone`` this repo and open ``falling-fruit-finder.ino`` in Arduino
-5) Edit lines 8 and 9 in ``falling-fruit-finder.ino`` to include your own WiFi credentials
-6) Compile and upload ``falling-fruit-finder.ino`` to the ESP32
-
-    <img width="206" height="170" alt="serial" src="https://github.com/user-attachments/assets/4b6cb842-873d-4d20-9023-bc7e9c3592e0" />
+5) Edit lines 8 and 9 in ``falling-fruit-finder.ino`` to include your own WiFi credentials in the two strings
 
 
-Demo w/ hardware
----
-
-https://github.com/user-attachments/assets/649adfd4-724f-46b1-94fd-c12252767401
+<img width="284" height="180" alt="credentials" src="https://github.com/user-attachments/assets/6290ea1b-22cf-4cdc-b377-3821f7ac7a19" />
 
 
+   
+6) Compile and upload ``falling-fruit-finder.ino`` to the ESP32!
+
+
+
+https://github.com/user-attachments/assets/8220155e-ac84-4090-8702-5bb3e361e285
 
 
 
