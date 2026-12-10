@@ -5,8 +5,8 @@
 #include <TinyGPS++.h>
 #include <ESP32Servo.h>
 
-const char* ssid = "Fios-4C982";
-const char* password = "jet988bit4732gears";
+const char* ssid = "";
+const char* password = "";
 
 #define BUTTON_LEFT 0
 #define BUTTON_RIGHT 35
@@ -141,7 +141,7 @@ void fetchEntry(int index) {
   double distance  = TinyGPSPlus::distanceBetween(lat, lng, entry_lat, entry_lng);
   double degrees = TinyGPSPlus::courseTo(lat, lng, entry_lat, entry_lng);
   int direction = (int)((degrees + 45.0) / 90.0) % 4;
-  int angles[4] = {20, 0, 180, 50};
+  int angles[4] = {20, 0, 180, 45};
   String cardinals[4] = {"north", "east", "south", "west"};
 
   // get plant type info
@@ -178,7 +178,7 @@ void fetchEntry(int index) {
     String scientific_name = String(types[i]["scientific_names"][0]);
     String notes = String(types[i]["notes"]);
 
-    tft.setTextColor(TFT_MAGENTA);
+    tft.setTextColor(TFT_WHITE);
     tft.setTextSize(1);
     tft.println(name + "!");
     tft.setTextSize(1);
